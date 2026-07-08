@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Fallback palette (space-separated RGB triplets). The real values are
+     injected inline by src/app/layout.tsx from src/config/site.config.ts —
+     these are only a safety net. */
+  --color-pine: 15 61 62;
+  --color-pine-dark: 10 43 44;
+  --color-mint: 233 243 239;
+  --color-mint-line: 211 230 222;
+  --color-amber: 232 163 61;
+  --color-amber-dark: 201 130 42;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, .animate-fade-up, .animate-pulse, .animate-ping {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
